@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OTP Verification v2</title><link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="browserbar"><span class="traffic"><i></i><i></i><i></i></span><div class="browser-title"><span class="brand-dot">✣</span> OTP Verification <b>v2</b></div><span class="browser-meta">HTML　CSS　JS <em>　localhost / otp-v2</em></span></div>
+<main class="workspace">
+  <div class="top-label"><span>COMPONENT · 01</span><span class="version">V2</span></div>
+  <h1>OTP Verification <span>v2</span></h1>
+  <section class="verify-card" id="verifyCard">
+    <div class="card-notch"></div>
+    <div id="entryView">
+      <h2>Verify your number</h2>
+      <p class="sub">Enter the 4-digit code we sent to +1 415 ••• 0142.</p>
+      <div class="sheet" id="sheet" aria-label="Four digit verification code">
+        <div class="wire" aria-hidden="true">
+          <span data-wire="top"></span><span data-wire="left"></span><span data-wire="right"></span><span data-wire="bottom"></span>
+        </div>
+        <label class="slot"><input inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit 1"><span class="slot__win"></span></label>
+        <label class="slot"><input inputmode="numeric" maxlength="1" aria-label="Digit 2"><span class="slot__win"></span></label>
+        <label class="slot"><input inputmode="numeric" maxlength="1" aria-label="Digit 3"><span class="slot__win"></span></label>
+        <label class="slot"><input inputmode="numeric" maxlength="1" aria-label="Digit 4"><span class="slot__win"></span></label>
+      </div>
+      <div class="message" id="message"><span class="message-icon">✣</span><span><b>Message · error</b><small><strong>8402</strong> is your verification code.</small></span><button id="copyCode">Copy</button></div>
+      <div class="resend">Didn't receive the code? <button id="resend" disabled>Resend in <b id="countdown">24s</b></button></div>
+      <div class="error" id="error" role="status">That code doesn't look right. Try again.</div>
+    </div>
+    <div class="success-view" id="successView" hidden>
+      <div class="success-title">Verified successfully</div>
+      <p>Your number has been verified.</p>
+      <div class="success-mark"><span>✓</span><i></i><i></i><i></i></div>
+      <div class="secure">♧ Verified and secure</div>
+      <button class="continue" id="continue">Continue</button>
+    </div>
+  </section>
+  <div class="instruction" id="instruction">Type it, paste it, or let the message fill it — <b>8402</b> is the good one.</div>
+  <div class="source-label"><span></span> @ _code_and_chill_ <span></span></div>
+  <section class="code-panels">
+    <article class="code-panel html"><h3><i></i> index.html</h3><pre><code>&lt;!-- four boxes, four wires --&gt;
+&lt;div class="wire"&gt;
+  &lt;span data-wire="top"&gt;&lt;/span&gt;
+  &lt;span data-wire="left"&gt;&lt;/span&gt;
+  &lt;span data-wire="right"&gt;&lt;/span&gt;
+  &lt;span data-wire="bottom"&gt;&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;label class="slot"&gt;
+  &lt;input inputmode="numeric"
+    autocomplete="one-time-code"&gt;
+  &lt;span class="slot__win"&gt;&lt;/span&gt;
+&lt;/label&gt;</code></pre></article>
+    <article class="code-panel css"><h3><i></i> app.css</h3><pre><code>/* a fold that only translates
+   is a slide — so the row is a
+   3D stage and every box tips
+   through depth on the way */
+.code { perspective: 1000px; }
+
+/* circuit closed: four inputs
+   become one object */
+.sheet[data-wired] .slot {
+  box-shadow: inset 0 0 0 1.8px
+    var(--ok);
+}</code></pre></article>
+    <article class="code-panel js"><h3><i></i> app.js</h3><pre><code>// they turn about the CENTRE of
+// the square, not their own
+// middles — an arc, not a line
+const T = 42 * PI / 180;
+const mx = cx + (rx * cos(T)
+  - ry * sin(T));
+
+slot.animate([
+  { transform:
+    `translate(${mx}px)
+     rotate(22deg)` },
+], { duration: 520 });</code></pre></article>
+  </section>
+</main>
+<script src="app.js"></script>
+</body></html>
